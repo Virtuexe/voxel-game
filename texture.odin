@@ -135,6 +135,7 @@ init_block_textures :: proc() {
         case .Lever:
             // Group 0: Cobblestone base
             texture.textures[0] = fill_textures(.Cobblestone)
+            //texture.lock_uv_y[0] = fill_lock_uv_y(true)
             // Group 1: Lever Stick
             texture.textures[1] = fill_textures(.Lever)
             texture.uv_rects[1] = fill_uv_rects(pixel_uv({{7, 6}, {2, 10}}))

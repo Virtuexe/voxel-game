@@ -28,7 +28,14 @@ block_models: [Block_Type]Block_Model_Data
 
 Block_Model :: enum {Cube, Slab, Decal, Stairs, Piston, Button, Torch, Lever, Repeater}
 
-dynamic_models: map[Block]rl.Model
+Block_Model_Key :: struct {
+    type: Block_Type,
+    facing: Block_Face,
+    direction: Cardinal,
+    is_on: bool,
+}
+
+dynamic_models: map[Block_Model_Key]rl.Model
 
 init_models :: proc() {
     img := rl.GenImageColor(1, 1, rl.WHITE)
@@ -163,8 +170,14 @@ get_block_model :: proc(block: Block) -> rl.Model {
     if !needs_dynamic {
         model = get_base_model(block)
     } else {
-        if block in dynamic_models {
-            model = dynamic_models[block]
+        key := Block_Model_Key{
+            type = block.type,
+            facing = block.facing,
+            direction = block.direction,
+            is_on = block.is_on,
+        }
+        if key in dynamic_models {
+            model = dynamic_models[key]
         } else {
             b := builder_init()
             facing := build_block_geometry(&b, block)
@@ -195,7 +208,7 @@ get_block_model :: proc(block: Block) -> rl.Model {
                     rl.SetMaterialTexture(&model.materials[idx], .ALBEDO, textures[t_type])
                 }
             }
-            dynamic_models[block] = model
+            dynamic_models[key] = model
         }
     }
     

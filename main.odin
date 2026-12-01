@@ -95,7 +95,7 @@ main :: proc() {
     state.last_position = state.position
     //RAYLIB
     rl.SetTraceLogLevel(.WARNING)
-    rl.SetWindowState({.WINDOW_RESIZABLE})
+    rl.SetConfigFlags({.WINDOW_RESIZABLE})
     rl.InitWindow(1200, 800, "Game")
     rl.SetTargetFPS(0) // 0 completely uncaps FPS and disables sleep
     rl.SetExitKey(rl.KeyboardKey.KEY_NULL)
